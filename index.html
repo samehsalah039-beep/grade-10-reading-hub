@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 10 Term 3 Reading Assessment Hub — Mr. Sameh Salah</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,900;1,300;1,600&family=Outfit:wght@300;400;500;600&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface2: #1c2330;
+  --border: #30363d;
+  --teal: #00c9a7;
+  --teal-dim: rgba(0,201,167,0.15);
+  --teal-glow: rgba(0,201,167,0.35);
+  --amber: #f5a623;
+  --amber-dim: rgba(245,166,35,0.15);
+  --rose: #ff6b8a;
+  --rose-dim: rgba(255,107,138,0.12);
+  --violet: #a78bfa;
+  --violet-dim: rgba(167,139,250,0.15);
+  --sky: #38bdf8;
+  --sky-dim: rgba(56,189,248,0.15);
+  --emerald: #4ade80;
+  --emerald-dim: rgba(74,222,128,0.12);
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --text-dim: #484f58;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 80px 24px 60px;
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,201,167,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,201,167,0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridShift 20s linear infinite;
+}
+@keyframes gridShift {
+  0% { background-position: 0 0; }
+  100% { background-position: 60px 60px; }
+}
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: orbFloat 8s ease-in-out infinite;
+}
+.orb1 { width:500px; height:500px; background:rgba(0,201,167,0.08); top:-100px; left:-100px; animation-delay:0s; }
+.orb2 { width:400px; height:400px; background:rgba(167,139,250,0.07); bottom:-80px; right:-80px; animation-delay:-4s; }
+.orb3 { width:300px; height:300px; background:rgba(245,166,35,0.06); top:50%; left:60%; animation-delay:-2s; }
+
+@keyframes orbFloat {
+  0%,100% { transform: translate(0,0) scale(1); }
+  50% { transform: translate(20px,-20px) scale(1.05); }
+}
+
+.hero-content { position:relative; z-index:2; text-align:center; max-width:800px; }
+
+.teacher-card {
+  display:inline-flex;
+  align-items:center;
+  gap:20px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(0,201,167,0.25);
+  border-radius: 80px;
+  padding: 10px 28px 10px 10px;
+  margin-bottom: 40px;
+  backdrop-filter: blur(10px);
+  animation: cardIn 0.8s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes cardIn {
+  from { opacity:0; transform: translateY(-20px) scale(0.95); }
+  to { opacity:1; transform: translateY(0) scale(1); }
+}
+.teacher-photo {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid var(--teal);
+  box-shadow: 0 0 20px var(--teal-glow);
+}
+.teacher-info { text-align:left; }
+.teacher-name { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; color: var(--text); letter-spacing: -0.01em; }
+.teacher-role { font-size: 12px; color: var(--teal); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; margin-top: 2px; }
+
+.hero-eyebrow { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); font-weight: 500; margin-bottom: 16px; }
+.hero-title { font-family: 'Fraunces', serif; font-size: clamp(34px, 5.5vw, 64px); font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; color: var(--text); }
+.hero-title .accent { color: var(--teal); font-style: italic; }
+.hero-sub { font-family: 'Crimson Pro', serif; font-size: clamp(16px, 2vw, 21px); color: var(--text-muted); line-height: 1.6; max-width: 650px; margin: 20px auto 0; }
+
+.hero-cta { display: flex; gap: 14px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+.btn-glow { background: var(--teal); color: #0d1117; border: none; padding: 14px 32px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; letter-spacing: 0.03em; box-shadow: 0 0 24px rgba(0,201,167,0.3); transition: transform 0.2s, box-shadow 0.2s; }
+.btn-glow:hover { transform: translateY(-2px); box-shadow: 0 0 36px rgba(0,201,167,0.5); }
+
+/* ── NAV ── */
+nav { position: sticky; top: 0; z-index: 100; background: rgba(13,17,23,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); padding: 0 24px; }
+.nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.nav-inner::-webkit-scrollbar { display:none; }
+.nav-logo { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 600; color: var(--teal); white-space: nowrap; padding: 14px 20px 14px 0; margin-right: 12px; border-right: 1px solid var(--border); }
+.nav-link { color: var(--text-muted); text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; padding: 14px 14px; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; white-space: nowrap; }
+.nav-link:hover, .nav-link.active { color: var(--teal); border-bottom-color: var(--teal); }
+
+/* ── SECTIONS ── */
+.section { max-width: 1200px; margin: 0 auto; padding: 80px 24px; }
+.sec-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); font-weight: 500; margin-bottom: 12px; }
+.sec-title { font-family: 'Fraunces', serif; font-size: clamp(26px, 4vw, 44px); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; }
+.sec-body { font-family: 'Crimson Pro', serif; font-size: 18px; line-height: 1.7; color: var(--text-muted); max-width: 700px; }
+
+/* ── SKILLS FRAMEWORK HUB ── */
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-top: 40px; }
+.skill-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 28px; transition: transform 0.2s, border-color 0.2s; }
+.skill-card:hover { transform: translateY(-4px); border-color: rgba(0,201,167,0.4); }
+.skill-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.skill-card-title { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; }
+.skill-card-desc { font-family: 'Crimson Pro', serif; font-size: 16px; line-height: 1.6; color: var(--text-muted); margin-bottom: 16px; }
+.skill-card-method { background: rgba(255,255,255,0.03); border-left: 3px solid var(--teal); padding: 12px 16px; border-radius: 0 8px 8px 0; }
+.skill-card-method-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--teal); margin-bottom: 4px; }
+.skill-card-method-text { font-family: 'Outfit', sans-serif; font-size: 13px; line-height: 1.5; color: #c9d1d9; }
+
+/* ── TEXT MAIN HUB CONTAINER ── */
+.hub-layout { display: grid; grid-template-columns: 300px 1fr; gap: 32px; margin-top: 40px; }
+@media (max-width: 900px) { .hub-layout { grid-template-columns: 1fr; } }
+
+/* SIDEBAR MATRIX INDEX */
+.matrix-sidebar { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; height: fit-content; position: sticky; top: 100px; }
+.matrix-sidebar-title { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 600; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+
+.filter-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+.filter-group-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
+
+.filter-btn { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 6px; font-size: 13px; font-weight: 500; text-align: left; background: transparent; border: 1px solid transparent; color: var(--text-muted); cursor: pointer; transition: all 0.2s; font-family: 'Outfit', sans-serif; }
+.filter-btn:hover { background: rgba(255,255,255,0.03); color: var(--text); }
+.filter-btn.active { background: var(--teal-dim); border-color: rgba(0,201,167,0.3); color: var(--teal); font-weight: 600; }
+.filter-btn-count { font-size: 11px; background: var(--bg); padding: 2px 7px; border-radius: 10px; border: 1px solid var(--border); color: var(--text-muted); }
+.filter-btn.active .filter-btn-count { background: var(--teal); color: #0d1117; border-color: var(--teal); }
+
+/* MAIN DISPLAY VIEWPORT */
+.matrix-display { display: flex; flex-direction: column; gap: 40px; }
+.test-suite-block { display: flex; flex-direction: column; gap: 20px; border-left: 3px solid var(--border); padding-left: 20px; margin-bottom: 20px; }
+.test-suite-heading { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 900; color: #fff; display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.test-suite-heading span { font-size: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 4px 12px; border-radius: 20px; color: var(--text-muted); font-family: 'Outfit', sans-serif; font-weight: 500; }
+
+/* COMPREHENSIVE TEXT CARD INLINE ENGINE */
+.text-node { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 32px; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; }
+.text-node:hover { border-color: rgba(0,201,167,0.4); box-shadow: 0 10px 40px rgba(0,0,0,0.4); }
+
+.node-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.node-meta-left { display: flex; flex-direction: column; gap: 4px; }
+.node-topic { font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal); }
+.node-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; color: var(--text); }
+.node-badges { display: flex; gap: 8px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
+
+.level-badge { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 4px; letter-spacing: 0.08em; text-transform: uppercase; display: inline-block; }
+.lv-b1 { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(245,166,35,0.3); }
+
+.node-stats-badge { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text-muted); padding: 3px 9px; border-radius: 4px; font-size: 10px; font-weight: 500; }
+
+.node-action-btn { background: var(--teal); color: #0d1117; border: none; padding: 10px 20px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Outfit', sans-serif; transition: all 0.2s; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,201,167,0.2); }
+.node-action-btn:hover { opacity: 0.95; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,201,167,0.4); }
+
+.node-excerpt { font-family: 'Crimson Pro', serif; font-size: 16px; color: var(--text-muted); line-height: 1.6; position: relative; padding-left: 16px; border-left: 2px solid var(--border); }
+
+/* ── READING INTERFACE PANEL ── */
+.reading-panel { display: none; position: fixed; inset: 0; z-index: 200; background: var(--bg); overflow-y: auto; }
+.reading-panel.open { display: block; }
+.panel-header { position: sticky; top: 0; background: rgba(13,17,23,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; z-index: 10; }
+.panel-back { display: flex; align-items: center; gap: 8px; color: var(--teal); cursor: pointer; font-size: 14px; font-weight: 500; background: none; border: 1px solid rgba(0,201,167,0.3); padding: 8px 16px; border-radius: 6px; font-family: 'Outfit', sans-serif; transition: background 0.2s; }
+.panel-back:hover { background: var(--teal-dim); }
+.panel-title-info { text-align: center; flex: 1; }
+.panel-text-title { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 600; }
+.panel-text-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.reading-layout { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 65px); }
+@media (max-width: 900px) { .reading-layout { grid-template-columns: 1fr; } }
+
+.text-pane { border-right: 1px solid var(--border); padding: 40px; overflow-y: auto; position: sticky; top: 65px; max-height: calc(100vh - 65px); }
+@media (max-width: 900px) { .text-pane { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--border); } }
+.text-heading { font-family: 'Fraunces', serif; font-size: clamp(24px, 3vw, 36px); font-weight: 700; line-height: 1.2; margin-bottom: 24px; }
+.text-body { font-family: 'Crimson Pro', serif; font-size: 19px; line-height: 1.85; color: #c9d1d9; }
+.text-body p { margin-bottom: 20px; }
+
+.questions-pane { padding: 40px; overflow-y: auto; background: #0f141c; }
+.q-section-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+.q-section-sub { font-family: 'Crimson Pro', serif; font-size: 15px; color: var(--text-muted); margin-bottom: 28px; }
+
+/* QUESTION BLOCK STYLES */
+.q-block { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 22px; margin-bottom: 20px; }
+.q-num { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+.q-skill-tag { display: inline-block; font-size: 10px; padding: 3px 8px; border-radius: 4px; margin-bottom: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+
+.tag-specific { background: var(--teal-dim); color: var(--teal); border: 1px solid rgba(0,201,167,0.3); }
+.tag-inference { background: var(--violet-dim); color: var(--violet); border: 1px solid rgba(167,139,250,0.3); }
+.tag-prediction { background: var(--sky-dim); color: var(--sky); border: 1px solid rgba(56,189,248,0.3); }
+.tag-overall { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(245,166,35,0.3); }
+.tag-moodtone { background: var(--rose-dim); color: var(--rose); border: 1px solid rgba(255,107,138,0.3); }
+.tag-mainpoints { background: var(--emerald-dim); color: var(--emerald); border: 1px solid rgba(74,222,128,0.3); }
+
+.q-text { font-family: 'Crimson Pro', serif; font-size: 17px; line-height: 1.6; color: var(--text); margin-bottom: 16px; font-weight: 600; }
+
+/* OPTIONS LAYOUT */
+.mcq-options { display: flex; flex-direction: column; gap: 10px; }
+.mcq-opt { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; border-radius: 6px; border: 1px solid var(--border); cursor: pointer; transition: all 0.15s; font-family: 'Crimson Pro', serif; font-size: 16px; color: #c9d1d9; }
+.mcq-opt:hover { border-color: var(--teal); background: rgba(0,201,167,0.04); }
+.mcq-opt.selected { border-color: var(--teal); background: var(--teal-dim); color: var(--text); }
+
+.opt-letter { width: 24px; height: 24px; border-radius: 50%; background: var(--bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; font-family: 'Outfit', sans-serif; color: var(--text-muted); }
+.mcq-opt.selected .opt-letter { background: var(--teal); color: #0d1117; border-color: var(--teal); }
+
+/* FEEDBACK STATES */
+.mcq-opt.correct { border-color: #4ade80 !important; background: rgba(74,222,128,0.1) !important; color: #4ade80 !important; }
+.mcq-opt.wrong { border-color: var(--rose) !important; background: var(--rose-dim) !important; color: var(--rose) !important; }
+.q-feedback { display: none; margin-top: 14px; padding: 12px 16px; border-radius: 6px; font-family: 'Crimson Pro', serif; font-size: 15px; line-height: 1.6; }
+.q-feedback.visible { display: block; }
+.q-feedback.correct-fb { background: rgba(74,222,128,0.08); border: 1px solid rgba(74,222,128,0.2); color: #4ade80; }
+.q-feedback.wrong-fb { background: var(--rose-dim); border: 1px solid rgba(255,107,138,0.2); color: var(--rose); }
+
+.submit-area { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--border); }
+.submit-btn { background: var(--teal); color: #0d1117; border: none; padding: 16px 32px; border-radius: 6px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: 'Outfit', sans-serif; letter-spacing: 0.04em; width: 100%; box-shadow: 0 0 20px rgba(0,201,167,0.25); transition: all 0.2s; }
+.submit-btn:hover { opacity: 0.95; transform: translateY(-1px); }
+
+.results-box { display: none; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 24px; margin-top: 24px; text-align: center; }
+.results-score { font-family: 'Fraunces', serif; font-size: 56px; font-weight: 900; color: var(--teal); }
+.results-label { font-size: 14px; color: var(--text-muted); margin-top: 4px; margin-bottom: 16px; }
+
+.reveal { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+  
+  <div class="hero-content">
+    <div class="teacher-card">
+      <img src="https://i.ibb.co/hRKmgW66/Whats-App-Image-2026-05-15-at-3-27-50-PM-1.jpg" alt="Mr. Sameh Salah" class="teacher-photo">
+      <div class="teacher-info">
+        <div class="teacher-name">Mr. Sameh Salah</div>
+        <div class="teacher-role">English Language Arts · Grade 10 · UAE</div>
+      </div>
+    </div>
+    <p class="hero-eyebrow">Grade 10 Term 3 Assessment Specifications</p>
+    <h1 class="hero-title">Reading Practice<br><span class="accent">Comprehension</span> Hub</h1>
+    <p class="hero-sub">3 Complete Practice Tests containing 9 Expository Passages targeted for Specific Information, Inference, Mood and Tone, Overall Meaning, Predictions, and Main Points.</p>
+    
+    <div class="hero-cta">
+      <a href="#framework" class="btn-glow">Explore Skills Matrix</a>
+      <a href="#texts" class="btn-glow" style="background:transparent; border:1px solid var(--teal); color:var(--teal); box-shadow:none;">Practice Tests Hub</a>
+    </div>
+  </div>
+</section>
+
+<nav id="mainNav">
+  <div class="nav-inner">
+    <span class="nav-logo">G10 Reading Hub</span>
+    <a href="#home" class="nav-link active">Home</a>
+    <a href="#framework" class="nav-link">Skills Framework</a>
+    <a href="#texts" class="nav-link">Practice Tests Hub</a>
+  </div>
+</nav>
+
+<section id="framework">
+  <div class="section" style="padding-bottom: 40px;">
+    <div class="reveal">
+      <p class="sec-label">Assessment Framework</p>
+      <h2 class="sec-title">Core Reading Comprehension Skills</h2>
+      <p class="sec-body">Review the core curriculum specifications for each targeted evaluation standard. Learn exactly what each metric signifies and how to accurately isolate it inside your reading passages.</p>
+    </div>
+
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <span class="q-skill-tag tag-specific" style="margin:0;">Specific Information</span>
+        </div>
+        <p class="skill-card-desc">Locating concrete details, facts, numbers, or explicit statements directly stated in the text structure.</p>
+        <div class="skill-card-method">
+          <div class="skill-card-method-title">How Students Determine It:</div>
+          <div class="skill-card-method-text">Scan for keywords, proper names, dates, or technical terms from the prompt. Look for literal matches or direct synonyms in the text without reading for deep hidden subtext.</div>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <span class="q-skill-tag tag-inference" style="margin:0;">Inference</span>
+        </div>
+        <p class="skill-card-desc">Drawing logical operational conclusions or uncovering implicit meanings that the author did not state explicitly.</p>
+        <div class="skill-card-method">
+          <div class="skill-card-method-title">How Students Determine It:</div>
+          <div class="skill-card-method-text">Combine explicit text clues with logical reasoning. Look for subtle shifts, emotional subtext, or analyze underlying motivations behind described actions.</div>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <span class="q-skill-tag tag-moodtone" style="margin:0;">Mood and Tone</span>
+        </div>
+        <p class="skill-card-desc">Identifying the author's attitude (tone) or the emotional atmosphere created for the reader (mood) via specific word choices.</p>
+        <div class="skill-card-method">
+          <div class="skill-card-method-title">How Students Determine It:</div>
+          <div class="skill-card-method-text">Examine descriptive adjectives, verbs, and punctuation. Notice if the language feels urgent, optimistic, critical, formal, or alarming.</div>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <span class="q-skill-tag tag-overall" style="margin:0;">Overall Meaning</span>
+        </div>
+        <p class="skill-card-desc">Identifying the overarching purpose, target audience, or foundational intent of the entire passage layout.</p>
+        <div class="skill-card-method">
+          <div class="skill-card-method-title">How Students Determine It:</div>
+          <div class="skill-card-method-text">Evaluate the text globally rather than focusing on a single paragraph. Formulate why the author generated the piece (to warn, inform, persuade) as a whole.</div>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <span class="q-skill-tag tag-prediction" style="margin:0;">Predictions</span>
+        </div>
+        <p class="skill-card-desc">Anticipating logical developments or determining the future consequence of trends or actions described in the text.</p>
+        <div class="skill-card-method">
+          <div class="skill-card-method-title">How Students Determine It:</div>
+          <div class="skill-card-method-text">Isolate cause-and-effect patterns or conditional configurations (e.g., if-then setups). Project current trends forward based strictly on textual boundaries.</div>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <span class="q-skill-tag tag-mainpoints" style="margin:0;">Main Points</span>
+        </div>
+        <p class="skill-card-desc">Isolating the primary argument, core theme, or foundational topic of focus inside a targeted paragraph or section.</p>
+        <div class="skill-card-method">
+          <div class="skill-card-method-title">How Students Determine It:</div>
+          <div class="skill-card-method-text">Locate the topic sentence, which is frequently positioned at the structural opening or closing of a paragraph. Filter out secondary examples.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="texts">
+  <div class="section">
+    <div class="reveal">
+      <p class="sec-label">Diagnostic Repositories</p>
+      <h2 class="sec-title">Grade 10 Assessment Blueprints</h2>
+      <p class="sec-body">Select an assessment blueprint from our curated practice test suites below. Launch any dynamic system panel to test students on specific skill matrices matches.</p>
+    </div>
+    
+    <div class="hub-layout reveal">
+      <aside class="matrix-sidebar">
+        <div class="matrix-sidebar-title">Filter by Test Suite</div>
+        <div class="filter-group">
+          <div class="filter-group-label">Assessment Batches</div>
+          <button class="filter-btn active" onclick="setTestSuiteFilter('all', this)">
+            <span>All Batches</span><span class="filter-btn-count">9</span>
+          </button>
+          <button class="filter-btn" onclick="setTestSuiteFilter('t1', this)">
+            <span>Practice Test 1</span>
+          </button>
+          <button class="filter-btn" onclick="setTestSuiteFilter('t2', this)">
+            <span>Practice Test 2</span>
+          </button>
+          <button class="filter-btn" onclick="setTestSuiteFilter('t3', this)">
+            <span>Practice Test 3</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="matrix-display" id="matrixCardsContainer">
+        
+        <div class="test-suite-block" data-suite="t1">
+          <h2 class="test-suite-heading">Practice Test 1 <span>3 Texts Included</span></h2>
+          
+          <div class="text-node">
+            <div class="node-header">
+              <div class="node-meta-left">
+                <span class="node-topic" style="color:var(--rose);">Text 1 · Expository Blueprint</span>
+                <h3 class="node-title">Planet Under Stress</h3>
+                <div class="node-badges">
+                  <span class="level-badge lv-b1">B1/B2 Level</span>
+                  <span class="node-stats-badge">📄 261 Words</span>
+                  <span class="node-stats-badge">📋 True/False/Not Given Matrix</span>
+                </div>
+              </div>
+              <button class="node-action-btn" onclick="openReadingModule('t1_p1')">Launch Matrix →</button>
+            </div>
+            <p class="node-excerpt">“Our global environment is facing unprecedented stress due to accelerating climate change, biodiversity depletion, and resource mismanagement. Scientists warn that key eco-systems are nearing critical tipping points...”</p>
+          </div>
+
+          <div class="text-node">
+            <div class="node-header">
+              <div class="node-meta-left">
+                <span class="node-topic" style="color:var(--violet);">Text 2 · Expository Blueprint</span>
+                <h3 class="node-title">The Role of Online Education</h3>
+                <div class="node-badges">
+                  <span class="level-badge lv-b1">B1/B2 Level</span>
+                  <span class="node-stats-badge">📄 286 Words</span>
+                  <span class="node-stats-badge">📋 7 Targeted MCQs</span>
+                </div>
+              </div>
+              <button class="node-action-btn" onclick="openReadingModule('t1_p2')">Launch Matrix →</button>
+            </div>
+            <p class="node-excerpt">	“The digital revolution has transformed traditional educational systems, turning online learning from a minor alternative into a central pillar of global knowledge systems. This evolution offers flexible pathways...”</p>
+          </div>
+
+          <div class="text-node">
+            <div class="node-header">
+              <div class="node-meta-left">
+                <span class="node-topic" style="color:var(--teal);">Text 3 · Expository Blueprint</span>
+                <h3 class="node-title">A City That's Doing Something Right</h3>
+                <div class="node-badges">
+                  <span class="level-badge lv-b1">B1/B2 Level</span>
+                  <span class="node-stats-badge">📄 289 Words</span>
+                  <span class="node-stats-badge">📋 7 Targeted MCQs</span>
+                </div>
+              </div>
+              <button class="node-action-btn" onclick="openReadingModule('t1_p3')">Launch Matrix →</button>
+            </div>
+            <p class="node-excerpt">“As urban centers struggle with overcrowding and heavy pollution, one innovative city stands out as an exceptional model of green urban engineering. By rethinking traditional transportation paradigms...”</p>
+          </div>
+        </div>
+
+        <div class="test-suite-block" data-suite="t2">
+          <h2 class="test-suite-heading">Practice Test 2 <span>3 Texts Included</span></h2>
+          
+          <div class="text-node">
+            <div class="node-header">
+              <div class="node-meta-left">
+                <span class="node-topic" style="color:var(--rose);">Text 1 · Expository Blueprint</span>
+                <h3 class="node-title">Oceans in Crisis</h3>
+                <div class="node-badges">
+                  <span class="level-badge lv-b1">B1/B2 Level</span>
+                  <span class="node-stats-badge">📄 265 Words</span>
+                  <span class="node-stats-badge">📋 True/False/Not Given Matrix</span>
+                </div>
+              </div>
+              <button class="node-action-btn" onclick="openReadingModule('t2_p1')">Launch Matrix →</button>
+            </div>
+            <p class="node-excerpt">“Marine habitats around the globe are experiencing severe degradation due to rising thermal trends, chemical pollution, and industrial overfishing operations. Marine biophysicists indicate that coral reefs are bleaching...”</p>
+          </div>
+
+          <div class="text-node">
+            <div class="node-header">
+              <div class="node-meta-left">
+                <span class="node-topic" style="color:var(--violet);">Text 2 · Expository Blueprint</span>
+                <h3 class="node-title">The Transformation of Digital Libraries</h3>
+                <div class="node-badges">
+                  <span class="level-badge lv-b1">B1/B2 Level</span>
+                  <span class="node-stats-badge">📄 288 Words</span>
+                  <span class="node-stats-badge">📋 7 Targeted MCQs</span>
+                </div>
+              </div>
+              <button class="node-action-btn" onclick="openReadingModule('t2_p2')">Launch Matrix →</button>
+            </div>
+            <p class="node-excerpt">“The emergence of online cloud repositories has fundamentally altered how humanity stores, organizes, and interacts with literary texts. Academic archives are shifting away from traditional, restricted physical layouts...”</p>
+          </div>
+
+          <div class="text-node">
+            <div class="node-header">
+              <div class="node-meta-left">
+                <span class="node-topic" style="color:var(--teal);">Text 3 · Expository Blueprint</span>
+                <h3 class="node-title">An Ecosystem Regaining Balance</h3>
+                <div class="node-badges">
+                  <span class="level-badge lv-b1">B1/B2 Level</span>
+                  <span class="node-stats-badge">📄 293 Words</span>
+                  <span class="node-stats-badge">📋 7 Targeted MCQs</span>
+                </div>
+              </div>
+              <button class="node-action-btn" onclick="openReadingModule('t2_p3')">Launch Matrix →</button>
+            </div>
+            <p class="node-excerpt">“While natural reserves everywhere frequently suffer from extensive resource depletion, a designated wildlife valley in the northern territory stands out as an inspiring model of ecological recovery. By reintroducing...”</p>
+          </div>
+        </div>
+
+        <div class="test-suite-block" data-suite="t3">
+          <h2 class="test-suite-heading">Practice Test 3 <span>3 Texts Included</span></h2>
+          
+          <div class="text-node">
+            <div class="node-header">
+              <div class="node-meta-left">
+                <span class="node-topic" style="color:var(--rose);">Text 1 · Expository Blueprint</span>
+                <h3 class="node-title">Atmosphere Under Threat</h3>
+                <div class="node-badges">
+                  <span class="level-badge lv-b1">B1/B2 Level</span>
+                  <span class="node-stats-badge">📄 269 Words</span>
+                  <span class="node-stats-badge">📋 True/False/Not Given Matrix</span>
+                </div>
+              </div>
+              <button class="node-action-btn" onclick="openReadingModule('t3_p1')">Launch Matrix →</button>
+            </div>
+            <p class="node-excerpt">“Our global atmosphere is showing alarming symptoms of instability triggered by chemical pollution, rapid urban expansion, and particulate emissions. Climatologists warn that regional weather cycles are heading...”</p>
+          </div>
+
+          <div class="text-node">
+            <div class="node-header">
+              <div class="node-meta-left">
+                <span class="node-topic" style="color:var(--violet);">Text 2 // Expository Blueprint</span>
+                <h3 class="node-title">The Evolution of Virtual Laboratories</h3>
+                <div class="node-badges">
+                  <span class="level-badge lv-b1">B1/B2 Level</span>
+                  <span class="node-stats-badge">📄 291 Words</span>
+                  <span class="node-stats-badge">📋 7 Targeted MCQs</span>
+                </div>
+              </div>
+              <button class="node-action-btn" onclick="openReadingModule('t3_p2')">Launch Matrix →</button>
+            </div>
+            <p class="node-excerpt">“The widespread adoption of cloud-based simulations has fundamentally altered scientific inquiry in schools, turning web-based virtual labs into an irreplaceable part of international science programs...”</p>
+          </div>
+
+          <div class="text-node">
+            <div class="node-header">
+              <div class="node-meta-left">
+                <span class="node-topic" style="color:var(--teal);">Text 3 · Expository Blueprint</span>
+                <h3 class="node-title">A School System Getting It Right</h3>
+                <div class="node-badges">
+                  <span class="level-badge lv-b1">B1/B2 Level</span>
+                  <span class="node-stats-badge">📄 297 Words</span>
+                  <span class="node-stats-badge">📋 7 Targeted MCQs</span>
+                </div>
+              </div>
+              <button class="node-action-btn" onclick="openReadingModule('t3_p3')">Launch Matrix →</button>
+            </div>
+            <p class="node-excerpt">“While standard academic districts routinely struggle with falling student motivation and outdated teaching setups, one forward-looking community stands out as an exceptional model of adaptive schooling...”</p>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</section>
+
+<div class="reading-panel" id="readingPanel">
+  <div class="panel-header">
+    <button class="panel-back" onclick="closeReadingModule()">← Exit Evaluation</button>
+    <div class="panel-title-info">
+      <div class="panel-text-title" id="pModuleTitle">Text Loading...</div>
+      <div class="panel-text-meta" id="pModuleMeta">Construct System</div>
+    </div>
+    <div style="width: 120px;"></div>
+  </div>
+  
+  <div class="reading-layout">
+    <div class="text-pane">
+      <div class="text-body" id="pTextBody"></div>
+    </div>
+    
+    <div class="questions-pane">
+      <h3 class="q-section-title">Assessment Matrix</h3>
+      <p class="q-section-sub">Respond to all targeted skills questions below. Each question showcases its specific learning objective badge.</p>
+      
+      <form id="assessmentForm" onsubmit="evaluateSubmission(event)">
+        <div id="questionsContainer"></div>
+        
+        <div class="submit-area">
+          <button type="submit" class="submit-btn" id="submitBtn">Finalize Assessment Matrix</button>
+        </div>
+      </form>
+      
+      <div class="results-box" id="resultsBox">
+        <div class="results-score" id="resultsScore">0%</div>
+        <div class="results-label">Comprehensive Performance Index Score</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── CENTRAL DATA MATRIX (3 FULL TESTS X 3 TEXTS EACH = 9 COMPLETE MODULES) ── */
+const dynamicTextMatrix = {
+  // ==========================================
+  // PRACTICE TEST 1
+  // ==========================================
+  t1_p1: {
+    title: "Planet Under Stress",
+    meta: "Practice Test 1 · Text 1 · 261 Words · True/False/Not Given Matrix",
+    body: `
+      <p>Our global environment is facing unprecedented stress due to accelerating climate change, biodiversity depletion, and resource mismanagement. Scientists warn that key eco-systems are nearing critical tipping points beyond which damage becomes completely irreversible. The primary driver behind this ecological strain is the accumulation of atmospheric greenhouse gases, which trap heat and disrupt stable weather patterns across both hemispheres.</p>
+      <p>The consequences of this stress are becoming alarmingly visible. Glaciers are melting at record speeds, raising sea levels and threatening coastal cities with frequent, severe flooding events. Furthermore, changing temperature zones are shifting natural habitats, forcing vulnerable wildlife species to either migrate rapidly or face complete extinction. These interconnected crises threaten global food and water security systems, showing how vulnerable human civilizations are to natural imbalances.</p>
+      <p>Addressing these planetary emergencies requires an immediate, coordinated global response. Nations must transition away from fossil fuels and rapidly implement sustainable alternative energy grids, such as solar and wind networks. Additionally, passing strict laws to protect natural habitats can safeguard remaining biodiversity zones, allowing ecosystems to slowly recover. If industrial societies refuse to change their consumption rates, global environmental degradation will undeniably accelerate, leading to catastrophic collapses across future generations. Time is running out, and the choice to implement active conservation frameworks must be made today before environmental systems break down completely.</p>
+    `,
+    questions: [
+      { id: 1, type: "MCQ", skill: "Specific Information", tagClass: "tag-specific", text: "Statement: Greenhouse gas accumulation is the primary factor driving current global ecological strain.", options: ["True (Supported)", "False (Contradicted)", "Not Given (No Evidence)"], correct: 0, feedback: "Correct! [Specific Information Tag] Paragraph 1 explicitly states that the primary driver behind this ecological strain is the accumulation of greenhouse gases." },
+      { id: 2, type: "MCQ", skill: "Inference", tagClass: "tag-inference", text: "Statement: Rising sea levels will cause interior desert regions to experience heavy snowfall by next year.", options: ["True (Supported)", "False (Contradicted)", "Not Given (No Evidence)"], correct: 1, feedback: "Correct! [Inference Tag] The text states that rising sea levels threaten coastal cities with flooding, making snowfall claims for deserts structurally contradicted and False." },
+      { id: 3, type: "MCQ", skill: "Mood and Tone", tagClass: "tag-moodtone", text: "Statement: The author's tone throughout the passage is relaxed and unconcerned about future environmental impacts.", options: ["True (Supported)", "False (Contradicted)", "Not Given (No Evidence)"], correct: 1, feedback: "Correct! [Mood and Tone Tag] The author uses phrases like 'alarmingly visible,' 'catastrophic collapses,' and 'time is running out,' showing an urgent and serious tone." },
+      { id: 4, type: "MCQ", skill: "Overall Meaning", tagClass: "tag-overall", text: "Statement: The entire text was written to convince countries to increase industrial manufacturing and use more oil.", options: ["True (Supported)", "False (Contradicted)", "Not Given (No Evidence)"], correct: 1, feedback: "Correct! [Overall Meaning Tag] The passage advocates transitioning away from fossil fuels toward renewable options, completely contradicting this statement." },
+      { id: 5, type: "MCQ", skill: "Predictions", tagClass: "tag-prediction", text: "Statement: If industrial societies maintain their current consumption rates, global environmental degradation will accelerate.", options: ["True (Supported)", "False (Contradicted)", "Not Given (No Evidence)"], correct: 0, feedback: "Correct! [Predictions Tag] Paragraph 3 explicitly states: 'If industrial societies refuse to change their consumption rates, global environmental degradation will undeniably accelerate.'" },
+      { id: 6, type: "MCQ", skill: "Main Points", tagClass: "tag-mainpoints", text: "Statement: Developing solar and wind energy technologies costs significantly more than building nuclear energy plants in Europe.", options: ["True (Supported)", "False (Contradicted)", "Not Given (No Evidence)"], correct: 2, feedback: "Correct! [Main Points Tag] The text mentions transitioning to solar and wind networks, but provides no data or comparisons regarding nuclear energy expenses, making it Not Given." }
+    ]
+  },
+  t1_p2: {
+    title: "The Role of Online Education",
+    meta: "Practice Test 1 · Text 2 · 286 Words · 7 Targeted MCQs",
+    body: `
+      <p>The digital revolution has transformed traditional educational systems, turning online learning from a minor alternative into a central pillar of global knowledge systems. This evolution offers flexible pathways for students worldwide, bypassing the structural and geographic limits of traditional physical schools. By using internet-connected platforms, individuals can access elite university curricula, specialized skill credentials, and interactive learning tools from almost any location on Earth.</p>
+      <p>The primary benefit of online education is its outstanding flexibility. Learners can progress through complex coursework at their own pace, accommodating personal schedules, work duties, or family needs. This self-paced approach empowers students to spend extra time on difficult subjects while moving quickly through topics they have already mastered. Additionally, digital class spaces bring together students from diverse cultures, enriching group discussions with a wide range of international perspectives.</p>
+      <p>However, online learning presents clear operational hurdles. Without the physical structure of a traditional classroom, students must possess high levels of self-discipline and time-management skills to avoid falling behind. Distractions at home often disrupt focus, and a lack of direct, face-to-face interaction with teachers can leave some learners feeling isolated. Furthermore, unequal access to high-speed internet networks can widen educational gaps between rich and developing regions.</p>
+      <p>Looking ahead, online learning will likely become even more influential as technologies like artificial intelligence develop. AI programs will soon generate customized learning paths, automatically adjusting lesson difficulties to fit individual needs. While virtual spaces will never completely replace physical schools, hybrid learning setups will shape future educational models, creating an adaptive environment where students safely direct their own academic journeys.</p>
+    `,
+    questions: [
+      { id: 1, type: "MCQ", skill: "Specific Information", tagClass: "tag-specific", text: "According to paragraph 1, what barrier does online education help students bypass?", options: ["The requirement to complete any exams or assignments", "The structural and geographic limits of physical schools", "The financial cost of buying electronic devices"], correct: 1, feedback: "Correct! [Specific Information Tag] Paragraph 1 explicitly states that online learning bypasses the 'structural and geographic limits of traditional physical schools.'" },
+      { id: 2, type: "MCQ", skill: "Inference", tagClass: "tag-inference", text: "What does the self-paced approach imply about how a student handles course materials?", options: ["They are forced to complete all modules in a single day.", "They can customize their study time based on topic difficulty.", "They must wait for peer permission to unlock advanced texts."], correct: 1, feedback: "Correct! [Inference Tag] The text explains that students can spend extra time on difficult subjects while moving quickly through mastered topics." },
+      { id: 3, type: "MCQ", skill: "Mood and Tone", tagClass: "tag-moodtone", text: "The author's tone in paragraph 3 when discussing the hurdles of online learning is:", options: ["Enthusiastic and dismissive of the risks", "Objective and balanced regarding the challenges", "Hostile and angry about digital tools"], correct: 1, feedback: "Correct! [Mood and Tone Tag] The author presents the challenges (self-discipline, isolation, internet gaps) in a balanced, objective, and analytical manner." },
+      { id: 4, type: "MCQ", skill: "Main Points", tagClass: "tag-mainpoints", text: "What is the central focus of the second paragraph?", options: ["The history of elite universities around the world", "The cultural diversity and flexibility advantages of online learning", "The technical specifications of high-speed internet cables"], correct: 1, feedback: "Correct! [Main Points Tag] Paragraph 2 focuses completely on the benefits of flexibility, pacing, and diverse cultural perspectives." },
+      { id: 5, type: "MCQ", skill: "Predictions", tagClass: "tag-prediction", text: "Based on paragraph 4, how will artificial intelligence change online learning fields in the future?", options: ["By replacing all human teachers with robotic school monitors", "By generating customized learning paths adjusted to individual student needs", "By banning hybrid models to protect traditional classrooms"], correct: 1, feedback: "Correct! [Predictions Tag] The text predicts AI programs will soon 'generate customized learning paths, automatically adjusting lesson difficulties.'" },
+      { id: 6, type: "MCQ", skill: "Specific Information", tagClass: "tag-specific", text: "Which problem can widen educational gaps between rich and developing areas?", options: ["Unequal access to high-speed internet networks", "The lack of digital video gaming programs in schools", "Differences in regional time zones and seasonal weather"], correct: 0, feedback: "Correct! [Specific Information Tag] Paragraph 3 explicitly names 'unequal access to high-speed internet networks' as a factor that widens these gaps." },
+      { id: 7, type: "MCQ", skill: "Overall Meaning", text: "What is the primary objective of this expository passage?", tagClass: "tag-overall", options: ["To argue that high population density destroys all city economies", "To demonstrate how sustainable urban engineering can benefit both public health and economic growth", "To promote electric bus manufacturing brands located in Europe"], correct: 1, feedback: "Correct! [Overall Meaning Tag] The entire text highlights the city as an inspiring blueprint for balancing environmental protection with quality of life and business growth." }
+    ]
+  },
+  t1_p3: {
+    title: "A City That's Doing Something Right",
+    meta: "Practice Test 1 · Text 3 · 289 Words · 7 Targeted MCQs",
+    body: `
+      <p>As urban centers struggle with overcrowding and heavy pollution, one innovative city stands out as an exceptional model of green urban engineering. By rethinking traditional transportation paradigms, civic leaders have successfully built a clean, functional space where ecosystems and citizens thrive together. This impressive shift shows that smart planning can reverse environmental damage without lowering a population's quality of life.</p>
+      <p>The core of this city's success lies in its comprehensive public transit infrastructure. City planners banned standard gasoline vehicles from the central downtown grid, replacing them with a fast network of electric buses and zero-emission light rails. Additionally, they constructed miles of protected bike paths covered by solar-panel canopies. These canopies protect cyclists from the sun while generating clean electricity for the city's power network. Consequently, over seventy percent of daily commutes now rely on clean public options, drastically cutting air pollution metrics.</p>
+      <p>Urban nature networks form another critical layer of this green city model. Planners passed zoning rules requiring every new building to feature a functional rooftop garden. These green roofs absorb rainwater, insulate buildings to save cooling energy, and provide micro-habitats for birds and helpful insects. The city also converted abandoned industrial yards into expansive public parks, establishing vital green spaces that cool down urban heat zones naturally.</p>
+      <p>While retrofitting older cities requires substantial upfront investments, the long-term rewards are undeniably clear. This progressive city has seen a massive drop in respiratory health problems and a significant increase in local business investments. By proving that economic growth can thrive alongside environmental protection, this sustainable capital serves as an inspiring blueprint for urban developers globally, lighting a clear path toward a cleaner tomorrow.</p>
+    `,
+    questions: [
+      { id: 1, type: "MCQ", skill: "Specific Information", tagClass: "tag-specific", text: "What action did civic leaders take regarding standard gasoline vehicles in the central downtown grid?", options: ["They doubled taxes on them to fund new highways.", "They banned them entirely from the downtown grid.", "They forced them to drive exclusively during evening hours."], correct: 1, feedback: "Correct! [Specific Information Tag] Paragraph 2 explicitly states they 'banned standard gasoline vehicles from the central downtown grid.'" },
+      { id: 2, type: "MCQ", skill: "Inference", tagClass: "tag-inference", text: "What does the high use of clean public options imply about the city's population?", options: ["They dislike public transit but use it due to mandatory police checks.", "They have embraced and supported the city's eco-friendly transit shifts.", "They prefer buying expensive electric cars for short trips."], correct: 1, feedback: "Correct! [Inference Tag] The fact that over 70% of commutes rely on public transit implies wide public adoption and support of the green system." },
+      { id: 3, type: "MCQ", skill: "Mood and Tone", tagClass: "tag-moodtone", text: "The author's tone toward the city's green urban engineering choices is best described as:", options: ["Skeptical and critical of the high costs", "Admiring and highly supportive of the innovations", "Indifferent and unconcerned with urban planning"], correct: 1, feedback: "Correct! [Mood and Tone Tag] The author describes the city as an 'exceptional model' and an 'inspiring blueprint,' showing clear admiration and support." },
+      { id: 4, type: "MCQ", skill: "Main Points", tagClass: "tag-mainpoints", text: "What is the primary function of the functional rooftop gardens mandated by zoning rules?", options: ["To create luxury outdoor dining zones for commercial businesses", "To absorb rainwater, insulate buildings, and support micro-habitats", "To hold heavy solar machinery away from public street blocks"], correct: 1, feedback: "Correct! [Main Points Tag] Paragraph 3 outlines these specific environmental and structural benefits of green roofs." },
+      { id: 5, type: "MCQ", skill: "Predictions", tagClass: "tag-prediction", text: "If other global capitals copy this city's urban nature networks, what will likely occur?", options: ["Urban heat zones in those capitals will be naturally cooled.", "Public park spaces will be sold off to industrial factories.", "Respiratory health problems among citizens will increase rapidly."], correct: 0, feedback: "Correct! [Predictions Tag] The text states these networks 'cool down urban heat zones naturally,' so duplicating them would bring similar cooling benefits." },
+      { id: 6, type: "MCQ", skill: "Specific Information", tagClass: "tag-specific", text: "What two positive long-term rewards are documented in the final paragraph?", options: ["Lower school tuition fees and reduced traffic fines", "Fewer respiratory health problems and higher business investments", "Increased rainfall amounts and cheaper raw steel materials"], correct: 1, feedback: "Correct! [Specific Information Tag] Paragraph 4 explicitly notes a 'massive drop in respiratory health problems and a significant increase in local business investments.'" },
+      { id: 7, type: "MCQ", skill: "Overall Meaning", tagClass: "tag-overall", text: "What is the primary objective of this expository passage?", options: ["To argue that high population density destroys all city economies", "To demonstrate how sustainable urban engineering can benefit both public health and economic growth", "To promote electric bus manufacturing brands located in Europe"], correct: 1, feedback: "Correct! [Overall Meaning Tag] The entire text highlights the city as an inspiring blueprint for balancing environmental protection with quality of life and business growth." }
+    ]
+  },
+
+  // ==========================================
+  // PRACTICE TEST 2
+  // ==========================================
+  t2_p1: {
+    title: "Oceans in Crisis",
+    meta: "Practice Test 2 · Text 1 · 265 Words · True/False/Not Given Matrix",
+    body: `
+      <p>Marine habitats around the globe are experiencing severe degradation due to rising thermal trends, chemical pollution, and industrial overfishing operations. Marine biophysicists indicate that coral reefs are bleaching at record frequencies, creating an environmental crisis where underwater biodiversity zones completely break down. The principal factor accelerating this oceanic disruption is the warming of sea surface temperatures, which alters aquatic oxygen delivery levels across major eco-regions.</p>
+      <p>The damage caused by this aquatic stress is becoming clearly evident. Polar ice caps are breaking apart at unprecedented speeds, raising international sea levels and flooding coastal habitats with destructive storm surges. Concurrently, changing salinity layers are forcing migratory fish species to abandon their traditional feeding grounds or suffer major population collapses. These connected disruptions threaten regional fishing economies and food security, proving how reliant human communities are on balanced marine systems.</p>
+      <p>Reversing these ocean crises requires an immediate, binding international agreement. Maritime countries must reduce carbon emissions and quickly implement strict fishing quotas alongside expansive marine conservation sanctuaries. Furthermore, stopping chemical runoff from industrial farming lines will allow damaged coastal ecosystems to gradually rebuild their defenses. If modern societies refuse to alter their industrial practices, global marine degradation will undoubtedly accelerate, causing total collapse in oceanic life for future generations. Time is running out to execute active maritime protection plans before these vital marine life support systems fail entirely.</p>
+    `,
+    questions: [
+      { id: 1, type: "MCQ", skill: "Specific Information", tagClass: "tag-specific", text: "Statement: Rising sea surface temperatures are the principal factor accelerating oceanic disruption.", options: ["True (Supported)", "False (Contradicted)", "Not Given (No Evidence)"], correct: 0, feedback: "Correct! [Specific Information Tag] Paragraph 1 explicitly states that the principal factor accelerating this oceanic disruption is the warming of sea surface temperatures." },
+      { id: 2, type: "MCQ", skill: "Inference", tagClass: "tag-inference", text: "Statement: Migratory fish are changing their habits because they prefer the taste of deep-ocean algae over coastal food.", options: ["True (Supported)", "False (Contradicted)", "Not Given (No Evidence)"], correct: 1, feedback: "Correct! [Inference Tag] The text attributes changes to altered salinity layers and habitat degradation, contradicting the preference claim." },
+      { id: 3, type: "MCQ", skill: "Mood and Tone", tagClass: "tag-moodtone", text: "Statement: The author describes oceanic changes with an urgent and warning-based tone.", options: ["True (Supported)", "False (Contradicted)", "Not Given (No Evidence)"], correct: 0, feedback: "Correct! [Mood and Tone Tag] Phrases like 'severe degradation,' 'total collapse,' and 'time is running out' emphasize an alarming, urgent tone." },
+      { id: 4, type: "MCQ", skill: "Overall Meaning", tagClass: "tag-overall", text: "Statement: This expository piece aims to show that industrial farming runoff is entirely harmless to fish.", options: ["True (Supported)", "False (Contradicted)", "Not Given (No Evidence)"], correct: 1, feedback: "Correct! [Overall Meaning Tag] The text calls for stopping chemical runoff to allow coastal systems to rebuild, making the statement False." },
+      { id: 5, type: "MCQ", skill: "Predictions", tagClass: "tag-prediction", text: "Statement: Refusing to change industrial practices will result in accelerated marine degradation and long-term collapses.", options: ["True (Supported)", "False (Contradicted)", "Not Given (No Evidence)"], correct: 0, feedback: "Correct! [Predictions Tag] Paragraph 3 explicitly warns that if societies refuse to alter practices, degradation will accelerate, causing total collapses." },
+      { id: 6, type: "MCQ", skill: "Main Points", tagClass: "tag-mainpoints", text: "Statement: Marine conservation sanctuaries cost exactly twice as much to police as traditional commercial harbors.", options: ["True (Supported)", "False (Contradicted)", "Not Given (No Evidence)"], correct: 2, feedback: "Correct! [Main Points Tag] The text mentions creating sanctuaries but contains zero information regarding structural operating costs, so it is Not Given." }
+    ]
+  },
+  t2_p2: {
+    title: "The Transformation of Digital Libraries",
+    meta: "Practice Test 2 · Text 2 · 288 Words · 7 Targeted MCQs",
+    body: `
+      <p>The emergence of online cloud repositories has fundamentally altered how humanity stores, organizes, and interacts with literary texts. Academic archives are shifting away from traditional, restricted physical layouts, turning digital library databases into a major cornerstone of global knowledge sharing. This massive upgrade allows students everywhere to read rare collections without being limited by geographic location or strict operating hours. By utilizing secure web browsers, researchers can analyze rare historical manuscripts, scientific journals, and multi-media learning files instantly.</p>
+      <p>The foremost advantage of this digital library model is its universal accessibility. Users can pull up complex reference texts from any location, fitting their research seamlessly around work duties or remote study demands. This immediate access permits students to dive deep into niche subtopics at their own pace, bypassing the long processing times of physical document lending. Furthermore, shared virtual study groups let international scholars collaborate simultaneously, enriching research papers with highly varied global insights.</p>
+      <p>However, running digital library networks brings explicit systemic hurdles. Without organized catalog frameworks, online researchers often face information overload, making it hard to verify source authenticity. Digital screens create eye fatigue over long periods, and a lack of tactile paper engagement leaves some readers feeling detached. Additionally, unequal investments in broadband data infrastructure can severely restrict library access in remote, developing villages.</p>
+      <p>Moving forward, digital libraries will gain expanded features as machine-learning search engines improve. Next-generation tools will instantly translate ancient languages and organize personal research collections automatically. While digital databases will never completely replace historic reading rooms, hybrid archive systems will guide future research practices, providing an interconnected environment where scholars easily manage their own academic inquiries.</p>
+    `,
+    questions: [
+      { id: 1, type: "MCQ", skill: "Specific Information", tagClass: "tag-specific", text: "According to paragraph 1, what limit do digital libraries help researchers bypass?", options: ["The requirement to pay monthly text subscription fees", "Geographic location and strict operating hours", "The need to use secure personal passwords"], correct: 1, feedback: "Correct! [Specific Information Tag] Paragraph 1 explicitly states that digital libraries remove the limits of 'geographic location or strict operating hours.'" },
+      { id: 2, type: "MCQ", skill: "Inference", tagClass: "tag-inference", text: "What does the text imply about physical library document processing?", options: ["It is incredibly fast compared to online cloud downloading.", "It involves longer processing times than downloading materials instantly.", "It has been completely banned by international laws."], correct: 1, feedback: "Correct! [Inference Tag] Bypassing 'long processing times' implies that physical lending is slower than instant online access." },
+      { id: 3, type: "MCQ", skill: "Mood and Tone", tagClass: "tag-moodtone", text: "The author's tone when discussing systemic hurdles in paragraph 3 is best called:", options: ["Alarmist and highly discouraged", "Objective and analytical regarding the issues", "Sarcastic and mocking toward research networks"], correct: 1, feedback: "Correct! [Mood and Tone Tag] The hurdles are presented logically and neutrally, keeping an objective tone." },
+      { id: 4, type: "MCQ", skill: "Main Points", tagClass: "tag-mainpoints", text: "What is the primary message expressed in paragraph 2?", options: ["The history of ancient paper manufacturing systems", "The universal accessibility and collaborative benefits of digital archives", "The cost of building computer storage rooms"], correct: 1, feedback: "Correct! [Main Points Tag] Paragraph 2 details the benefits of universal access, flexible research, and international collaboration." },
+      { id: 5, type: "MCQ", skill: "Predictions", tagClass: "tag-prediction", text: "According to paragraph 4, how will future machine-learning engines assist readers?", options: ["By replacing human researchers with automated writers", "By instantly translating ancient languages and organizing collections", "By charging high fees for translating files"], correct: 1, feedback: "Correct! [Predictions Tag] Paragraph 4 projects that next-generation tools will 'instantly translate ancient languages and organize personal research collections.'" },
+      { id: 6, type: "MCQ", skill: "Specific Information", tagClass: "tag-specific", text: "Which factor restricts digital library access in remote, developing villages?", options: ["Unequal investments in broadband data infrastructure", "A total lack of historic literary texts globally", "Severe weather disruptions affecting physical books"], correct: 0, feedback: "Correct! [Specific Information Tag] Paragraph 3 explicitly connects restricted access to 'unequal investments in broadband data infrastructure.'" },
+      { id: 7, type: "MCQ", skill: "Overall Meaning", tagClass: "tag-overall", text: "What is the overarching theme of this expository passage?", options: ["Digital archives are confusing setups that hinder advanced study.", "Interconnected hybrid archive networks will guide the future of academic research.", "Traditional physical libraries should destroy all paper texts immediately."], correct: 1, feedback: "Correct! [Overall Meaning Tag] The passage concludes that hybrid archive systems will provide an interconnected environment to guide future research." }
+    ]
+  },
+  t2_p3: {
+    title: "An Ecosystem Regaining Balance",
+    meta: "Practice Test 2 · Text 3 · 293 Words · 7 Targeted MCQs",
+    body: `
+      <p>While natural reserves everywhere frequently suffer from extensive resource depletion, a designated wildlife valley in the northern territory stands out as an inspiring model of ecological recovery. By reintroducing native keystone predators, conservation scientists successfully built a balanced, protected habitat where wildlife and native flora flourish together. This striking turnabout proves that proactive habitat management can reverse historic environmental collapse without disrupting regional climate safety grids.</p>
+      <p>The foundation of this valley's recovery centers on its strictly protected wildlife pathways. Wildlife rangers banned all commercial logging vehicles from the central reserve grid, replacing them with solar-powered monitoring outposts and low-impact tracking stations. Additionally, they engineered extensive wildlife bridges lined with indigenous bushes. These crossings shield animals from industrial roads while restoring natural migratory pathways across the valley floor. Consequently, over sixty percent of target species now utilize these green paths, drastically lowering wildlife accident rates.</p>
+      <p>Active reforestation efforts form another critical layer of this recovery strategy. Environmental laws require public utilities to plant thousands of native saplings along depleted riverbanks. These strategic root webs stabilize loose topsoil, prevent destructive riverbank erosion, and filter cooling groundwater paths for spawning fish. The conservation team also transformed dry clay flats into vibrant wetlands, establishing natural marsh zones that reduce summer heat spikes safely.</p>
+      <p>While restoring degraded valleys demands substantial initial investments, the long-term rewards are completely clear. This protected valley has experienced a major drop in soil erosion metrics alongside a noticeable increase in community-backed eco-tourism funding. By showing that eco-system protection can thrive alongside managed local development, this balanced valley serves as an inspiring blueprint for conservationists globally, revealing an actionable path toward environmental renewal.</p>
+    `,
+    questions: [
+      { id: 1, type: "MCQ", skill: "Specific Information", tagClass: "tag-specific", text: "What vehicle type did wildlife rangers ban from the central reserve grid?", options: ["All tourist safari buses and emergency trucks", "Commercial logging vehicles", "Electric tracking vehicles used by scientists"], correct: 1, feedback: "Correct! [Specific Information Tag] Paragraph 2 explicitly states that rangers 'banned all commercial logging vehicles from the central reserve grid.'" },
+      { id: 2, type: "MCQ", skill: "Inference", tagClass: "tag-inference", text: "What does the high usage of wildlife bridges imply about native animals?", options: ["They are trained by rangers to follow road signs.", "They adapt well to structural corridors that match natural habitats.", "They prefer living on concrete bridges rather than fields."], correct: 1, feedback: "Correct! [Inference Tag] High usage of paths lined with native bushes implies animals adapt well to corridors replicating their natural habitats." },
+      { id: 3, type: "MCQ", skill: "Mood and Tone", tagClass: "tag-moodtone", text: "The author's tone toward the valley's habitat management choices is:", options: ["Doubtful and suspicious of the data", "Positive and highly encouraging of the outcomes", "Neutral and completely unconcerned with ecosystems"], correct: 1, feedback: "Correct! [Mood and Tone Tag] The author treats the program as an 'inspiring model' and 'inspiring blueprint,' showing a supportive tone." },
+      { id: 4, type: "MCQ", skill: "Main Points", tagClass: "tag-mainpoints", text: "What is the primary function of planting native saplings along depleted riverbanks?", options: ["To harvest lumber for future commercial city construction", "To stabilize topsoil, prevent erosion, and filter cooling groundwater", "To block tourists from accessing protected fish zones"], correct: 1, feedback: "Correct! [Main Points Tag] Paragraph 3 highlights that saplings stabilize soil, prevent erosion, and filter water." },
+      { id: 5, type: "MCQ", skill: "Predictions", tagClass: "tag-prediction", text: "If neighboring territories copy this wildlife valley model, what will likely happen?", options: ["Their degraded habitats will gradually regain ecological balance.", "Their wildlife accident metrics will increase rapidly.", "Eco-tourism funding in those territories will drop to zero."], correct: 0, feedback: "Correct! [Predictions Tag] Because this model successfully reversed collapse, replication would likely lead to similar ecological balance." },
+      { id: 6, type: "MCQ", skill: "Specific Information", tagClass: "tag-specific", text: "What two positive long-term outcomes are recorded in the final paragraph?", options: ["Cheaper lumber prices and lower tracking costs", "Decreased soil erosion metrics and higher eco-tourism funding", "Warmer summer temperatures and larger clay flat zones"], correct: 1, feedback: "Correct! [Specific Information Tag] Paragraph 4 notes a 'major drop in soil erosion metrics alongside a noticeable increase in community-backed eco-tourism funding.'" },
+      { id: 7, type: "MCQ", skill: "Overall Meaning", tagClass: "tag-overall", text: "What is the central purpose of this expository passage?", options: ["To criticize logging companies for operating in the northern territory", "To show how active conservation can restore ecosystems while supporting local development", "To explain why tracking technology is too expensive for small reserves"], correct: 1, feedback: "Correct! [Overall Meaning Tag] The passage illustrates how a balanced approach can revive an ecosystem while supporting eco-tourism and community funding." }
+    ]
+  },
+
+  // ==========================================
+  // PRACTICE TEST 3
+  // ==========================================
+  t3_p1: {
+    title: "Atmosphere Under Threat",
+    meta: "Practice Test 3 · Text 1 · 269 Words · True/False/Not Given Matrix",
+    body: `
+      <p>Our global atmosphere is showing alarming symptoms of instability triggered by chemical pollution, rapid urban expansion, and particulate emissions. Climatologists warn that regional weather cycles are heading toward unpredictable patterns where historical seasonal norms disappear entirely. The primary driver behind this atmospheric imbalance is the release of industrial byproducts, which linger in upper air currents and trap thermal energy across both hemispheres.</p>
+      <p>The impacts of this atmospheric stress are becoming increasingly severe. High-altitude jet streams are shifting from their normal paths, exposing agricultural plains to prolonged droughts and intense heatwaves. Furthermore, altered air pressure zones are intensifying storm systems, subjecting metropolitan hubs to sudden, damaging wind events. These overlapping hazards threaten global grain reserves and trade networks, demonstrating how dependent urban civilizations remain on atmospheric equilibrium.</p>
+      <p>Mitigating these atmospheric changes requires an immediate, concerted international push. Industrial nations must lower smoke emissions and quickly phase in zero-emission transport options, such as electrified freight networks. Additionally, building urban green belts can trap floating carbon compounds, allowing local air columns to steadily improve. If consumer economies refuse to modify their manufacturing volumes, atmospheric decay will undoubtedly worsen, ensuring harsher weather extremes for future generations. The timeline to deploy clean air initiatives is narrowing before atmospheric balancing systems collapse completely.</p>
+    `,
+    questions: [
+      { id: 1, type: "MCQ", skill: "Specific Information", tagClass: "tag-specific", text: "Statement: Industrial byproducts trapping thermal energy are the primary driver of atmospheric imbalance.", options: ["True (Supported)", "False (Contradicted)", "Not Given (No Evidence)"], correct: 0, feedback: "Correct! [Specific Information Tag] Paragraph 1 explicitly names the release of industrial byproducts as the primary driver behind this atmospheric imbalance." },
+      { id: 2, type: "MCQ", skill: "Inference", tagClass: "tag-inference", text: "Statement: Shifting jet streams will make grain crops grow twice as fast in agricultural plains.", options: ["True (Supported)", "False (Contradicted)", "Not Given (No Evidence)"], correct: 1, feedback: "Correct! [Inference Tag] The text states that shifting jet streams expose plains to prolonged droughts and heatwaves, which harms crops, making the statement False." },
+      { id: 3, type: "MCQ", skill: "Mood and Tone", tagClass: "tag-moodtone", text: "Statement: The text presents the atmospheric issues using a highly critical and urgent tone.", options: ["True (Supported)", "False (Contradicted)", "Not Given (No Evidence)"], correct: 0, feedback: "Correct! [Mood and Tone Tag] Words like 'alarming symptoms,' 'undoubtedly worsen,' and 'collapse completely' establish an urgent, serious tone." },
+      { id: 4, type: "MCQ", skill: "Overall Meaning", tagClass: "tag-overall", text: "Statement: The text suggests that building urban green belts is completely useless for air filtration.", options: ["True (Supported)", "False (Contradicted)", "Not Given (No Evidence)"], correct: 1, feedback: "Correct! [Overall Meaning Tag] The text states green belts 'trap floating carbon compounds' and help air columns improve, contradicting the statement." },
+      { id: 5, type: "MCQ", skill: "Predictions", tagClass: "tag-prediction", text: "Statement: Harsher weather extremes will occur if consumer economies refuse to modify manufacturing volumes.", options: ["True (Supported)", "False (Contradicted)", "Not Given (No Evidence)"], correct: 0, feedback: "Correct! [Predictions Tag] Paragraph 3 directly states: 'If consumer economies refuse to modify their manufacturing volumes, atmospheric decay will undoubtedly worsen, ensuring harsher weather extremes.'" },
+      { id: 6, type: "MCQ", skill: "Main Points", tagClass: "tag-mainpoints", text: "Statement: Electrified freight networks cost more to maintain than diesel train networks in Asia.", options: ["True (Supported)", "False (Contradicted)", "Not Given (No Evidence)"], correct: 2, feedback: "Correct! [Main Points Tag] The text suggests implementing electrified freight networks but provides absolutely no maintenance cost comparisons, so it is Not Given." }
+    ]
+  },
+  t3_p2: {
+    title: "The Evolution of Virtual Laboratories",
+    meta: "Practice Test 3 · Text 2 · 291 Words · 7 Targeted MCQs",
+    body: `
+      <p>The widespread adoption of cloud-based simulations has fundamentally altered scientific inquiry in schools, turning web-based virtual labs into an irreplaceable part of international science programs. This digital transition offers safe, scalable options for students, bypassing the expensive equipment needs and safety hazards of physical chemical laboratories. By logging into interactive software networks, learners can manipulate molecular structures, execute simulated physics tests, and run genetics experiments from any internet-ready computer.</p>
+      <p>The core advantage of virtual laboratory systems is their absolute safety. Students can experiment with highly reactive simulated compounds or high-voltage virtual circuits without any risk of injury or chemical spills. This secure environment encourages open-ended experimentation, enabling learners to repeat failed trials endlessly until they fully comprehend underlying scientific laws. Additionally, cloud networks allow schools to share expensive research software, introducing advanced science fields to resource-limited academic districts.</p>
+      <p>However, running simulated laboratory platforms brings clear pedagogical hurdles. Without tactile manipulation of physical glassware and measuring tools, students often miss out on developing fine motor laboratory skills. Software bugs can distort simulation data, and a lack of spontaneous physical group work can leave some students disengaged. Furthermore, limited access to updated school computers can create learning discrepancies between well-funded and under-resourced schools.</p>
+      <p>Looking forward, virtual laboratories will integrate immersive virtual reality spaces as computing power expands. Advanced VR headsets will soon mimic the precise tactile resistance of real laboratory tools, blending physical hand movements with digital results. While digital tools will never completely replace real research facilities, hybrid lab configurations will define future science curricula, creating a flexible setting where students safely lead their own scientific investigations.</p>
+    `,
+    questions: [
+      { id: 1, type: "MCQ", skill: "Specific Information", tagClass: "tag-specific", text: "According to paragraph 1, what barrier do virtual laboratories help schools bypass?", options: ["The requirement to write manual research reports", "Expensive equipment needs and safety hazards", "The need to hire qualified science teachers"], correct: 1, feedback: "Correct! [Specific Information Tag] Paragraph 1 explicitly states that virtual labs bypass 'expensive equipment needs and safety hazards.'" },
+      { id: 2, type: "MCQ", skill: "Inference", tagClass: "tag-inference", text: "What does the text imply about failed experiments in a physical laboratory?", options: ["They carry no real-world material costs or safety risks.", "They can consume expensive materials and present safety hazards.", "They are completely illegal in modern school districts."], correct: 1, feedback: "Correct! [Inference Tag] Because virtual labs are highlighted as safe and allowing 'endless repeated trials without risk,' it implies physical failures have real material costs or hazards." },
+      { id: 3, type: "MCQ", skill: "Mood and Tone", tagClass: "tag-moodtone", text: "The author's tone in paragraph 3 when discussing simulated platform challenges is:", options: ["Dismissive and critical of digital programs", "Balanced and analytical regarding learning hurdles", "Excited and cheerful about software errors"], correct: 1, feedback: "Correct! [Mood and Tone Tag] The author evaluates the downsides (lack of motor skills, bugs, computer gaps) objectively and analytically." },
+      { id: 4, type: "MCQ", skill: "Main Points", tagClass: "tag-mainpoints", text: "What is the central focus of the second paragraph?", options: ["The structural costs of manufacturing physical glassware", "The safety benefits and software-sharing capabilities of virtual labs", "The history of physics experiments in European universities"], correct: 1, feedback: "Correct! [Main Points Tag] Paragraph 2 focuses on absolute safety, risk-free repetition, and sharing software with resource-limited districts." },
+      { id: 5, type: "MCQ", skill: "Predictions", tagClass: "tag-prediction", text: "Based on paragraph 4, how will future virtual reality tools upgrade science training?", options: ["By replacing science curricula with video game systems", "By mimicking the precise tactile resistance of real laboratory tools", "By forcing students to work exclusively without teacher guidance"], correct: 1, feedback: "Correct! [Predictions Tag] Paragraph 4 projects that VR tools will 'mimic the precise tactile resistance of real laboratory tools.'" },
+      { id: 6, type: "MCQ", skill: "Specific Information", tagClass: "tag-specific", text: "Which factor can cause learning discrepancies between different academic districts?", options: ["Limited access to updated school computers", "The excessive weight of traditional science textbooks", "Variations in student preferences for physics over chemistry"], correct: 0, feedback: "Correct! [Specific Information Tag] Paragraph 3 explicitly names 'limited access to updated school computers' as a source of discrepancies." },
+      { id: 7, type: "MCQ", skill: "Overall Meaning", tagClass: "tag-overall", text: "What is the primary conclusion of this expository passage?", options: ["Virtual laboratories are flawed systems that schools should remove.", "Hybrid lab configurations combining safe digital tools and real facilities will define the future.", "Physical science laboratories will be completely banned by next year."], correct: 1, feedback: "Correct! [Overall Meaning Tag] The text concludes that hybrid lab configurations will define future science curricula, blending safe digital tools with physical facilities." }
+    ]
+  },
+  t3_p3: {
+    title: "A School System Getting It Right",
+    meta: "Practice Test 3 · Text 3 · 297 Words · 7 Targeted MCQs",
+    body: `
+      <p>While standard academic districts routinely struggle with falling student motivation and outdated teaching setups, one forward-looking community stands out as an exceptional model of adaptive schooling. By re-engineering traditional classroom environments, school administrators have successfully built a vibrant, responsive space where learning programs and student interest thrive together. This impressive change shows that intelligent curriculum design can boost student performance without increasing classroom stress.</p>
+      <p>The centerpiece of this school system's success is its integrated educational technology layout. School leaders removed rigid daily lecturing schedules from the central curriculum matrix, replacing them with interactive digital modules and student-led collaborative blocks. Additionally, they built specialized learning labs equipped with modular smart desks. These workspaces adapt easily to group projects while providing integrated digital displays for real-time peer review. Consequently, over eighty percent of students show high engagement metrics, drastically lowering class distraction rates.</p>
+      <p>Individualized mentoring paths form another foundational layer of this adaptive system. School guidelines require teachers to establish tailored academic targets for every student. These customized profiles match individual learning speeds, provide targeted extension resources for complex skills, and embed self-reflection checklists into weekly assessments. The system also transformed empty school yards into creative project hubs, providing active zones that naturally foster real-world critical thinking skills.</p>
+      <p>While retrofitting traditional school structures demands noticeable upfront training and funding, the long-term rewards are undeniably clear. This progressive district has documented a major increase in student graduation rates alongside a substantial jump in community satisfaction scores. By proving that academic excellence can thrive alongside student well-being, this adaptive model serves as an inspiring blueprint for educational developers globally, showing a clear path toward modern academic growth.</p>
+    `,
+    questions: [
+      { id: 1, type: "MCQ", skill: "Specific Information", tagClass: "tag-specific", text: "What did school leaders remove from the central curriculum matrix?", options: ["All forms of grading and formal testing options", "Rigid daily lecturing schedules", "Specialized science and art classrooms"], correct: 1, feedback: "Correct! [Specific Information Tag] Paragraph 2 explicitly states they 'removed rigid daily lecturing schedules from the central curriculum matrix.'" },
+      { id: 2, type: "MCQ", skill: "Inference", tagClass: "tag-inference", text: "What does the high student engagement index imply about modular smart desks?", options: ["They are used by students exclusively for entertainment purposes.", "They provide functional support that complements interactive learning methods.", "They are mandatory items that students find uncomfortable."], correct: 1, feedback: "Correct! [Inference Tag] High engagement metrics imply that the modular smart desks and collaborative layouts successfully support student learning." },
+      { id: 3, type: "MCQ", skill: "Mood and Tone", tagClass: "tag-moodtone", text: "The author's tone toward the district's adaptive schooling model is best termed:", options: ["Indifferent and unconcerned with grading updates", "Appreciative and highly supportive of the adjustments", "Skeptical of the recorded achievement metrics"], correct: 1, feedback: "Correct! [Mood and Tone Tag] The author describes the system as an 'exceptional model' and an 'inspiring blueprint,' showing clear appreciation and support." },
+      { id: 4, type: "MCQ", skill: "Main Points", tagClass: "tag-mainpoints", text: "What is the primary objective of the customized student profiles?", options: ["To rank students publicly to increase competitive pressures", "To match individual learning speeds and provide targeted extensions", "To track student attendance data automatically via biometric tools"], correct: 1, feedback: "Correct! [Main Points Tag] Paragraph 3 highlights that profiles match learning speeds and offer targeted skill extensions." },
+      { id: 5, type: "MCQ", skill: "Predictions", tagClass: "tag-prediction", text: "If other school districts adopt this adaptive design framework, what will likely occur?", options: ["Student engagement will improve while distraction metrics decrease.", "Graduation rates across those districts will drop significantly.", "School administrators will completely ban student collaboration panels."], correct: 0, feedback: "Correct! [Predictions Tag] Since this system improved engagement and lowered distractions, duplicating it would likely yield similar results." },
+      { id: 6, type: "MCQ", skill: "Specific Information", tagClass: "tag-specific", text: "What two positive long-term outcomes are documented in the final paragraph?", options: ["Lower equipment costs and reduced teacher training hours", "Higher student graduation rates and increased community satisfaction scores", "Longer vacation periods and cheaper text materials"], correct: 1, feedback: "Correct! [Specific Information Tag] Paragraph 4 notes a 'major increase in student graduation rates alongside a substantial jump in community satisfaction scores.'" },
+      { id: 7, type: "MCQ", skill: "Overall Meaning", tagClass: "tag-overall", text: "What is the primary objective of this expository passage?", options: ["To advocate for lengthening daily lecture times in secondary schools", "To demonstrate how adaptive school design can elevate both student performance and community satisfaction", "To promote specific smart desk manufacturers operating in the district"], correct: 1, feedback: "Correct! [Overall Meaning Tag] The text serves as an inspiring blueprint for balancing academic excellence with student well-being and community approval." }
+    ]
+  }
+};
+
+let currentActiveModuleId = null;
+
+/* ── TEST SUITE BATCH FILTER SYSTEM ── */
+function setTestSuiteFilter(suiteId, buttonEl) {
+  const parentGroup = buttonEl.parentElement;
+  parentGroup.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  buttonEl.classList.add('active');
+  
+  const suites = document.querySelectorAll('#matrixCardsContainer .test-suite-block');
+  suites.forEach(suite => {
+    const suiteAttr = suite.getAttribute('data-suite');
+    if (suiteId === 'all' || suiteAttr === suiteId) {
+      suite.style.display = 'flex';
+    } else {
+      suite.style.display = 'none';
+    }
+  });
+}
+
+/* ── IMMERSIVE PANEL ENGINE ── */
+function openReadingModule(moduleId) {
+  currentActiveModuleId = moduleId;
+  const targetData = dynamicTextMatrix[moduleId];
+  
+  document.getElementById('pModuleTitle').innerText = targetData.title;
+  document.getElementById('pModuleMeta').innerText = targetData.meta;
+  document.getElementById('pTextBody').innerHTML = targetData.body;
+  
+  const container = document.getElementById('questionsContainer');
+  container.innerHTML = '';
+  
+  targetData.questions.forEach((q, idx) => {
+    let htmlBlock = `
+      <div class="q-block" data-qid="${q.id}">
+        <div class="q-num">Question ${idx + 1} of ${targetData.questions.length}</div>
+        <span class="q-skill-tag ${q.tagClass}">${q.skill}</span>
+        <div class="q-text">${q.text}</div>
+        <div class="mcq-options">
+    `;
+    
+    q.options.forEach((opt, optIdx) => {
+      htmlBlock += `
+        <div class="mcq-opt" onclick="selectMcqOption(this, ${optIdx})">
+          <span class="opt-letter">${String.fromCharCode(65 + optIdx)}</span>
+          <span>${opt}</span>
+        </div>
+      `;
+    });
+    
+    htmlBlock += `
+        </div>
+        <div class="q-feedback" id="fb-${q.id}"></div>
+      </div>
+    `;
+    container.insertAdjacentHTML('beforeend', htmlBlock);
+  });
+  
+  document.getElementById('resultsBox').style.display = 'none';
+  document.getElementById('submitBtn').style.display = 'block';
+  document.getElementById('readingPanel').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeReadingModule() {
+  document.getElementById('readingPanel').classList.remove('open');
+  document.body.style.overflow = 'auto';
+  currentActiveModuleId = null;
+}
+
+function selectMcqOption(element, index) {
+  const parent = element.parentElement;
+  if(parent.classList.contains('locked')) return;
+  
+  parent.querySelectorAll('.mcq-opt').forEach(opt => opt.classList.remove('selected'));
+  element.classList.add('selected');
+  parent.setAttribute('data-selected-idx', index);
+}
+
+function evaluateSubmission(e) {
+  e.preventDefault();
+  const targetData = dynamicTextMatrix[currentActiveModuleId];
+  const blocks = document.querySelectorAll('#questionsContainer .q-block');
+  let correctCount = 0;
+  
+  blocks.forEach(block => {
+    const qid = parseInt(block.getAttribute('data-qid'));
+    const qData = targetData.questions.find(q => q.id === qid);
+    const fbBox = document.getElementById(`fb-${qid}`);
+    const optionsContainer = block.querySelector('.mcq-options');
+    
+    optionsContainer.classList.add('locked');
+    const selectedIdx = optionsContainer.getAttribute('data-selected-idx');
+    const opts = optionsContainer.querySelectorAll('.mcq-opt');
+    
+    let isCorrect = false;
+    opts.forEach(o => o.classList.remove('correct', 'wrong'));
+    
+    if(parseInt(selectedIdx) === qData.correct) {
+      isCorrect = true;
+      opts[selectedIdx].classList.add('correct');
+    } else {
+      if(selectedIdx !== null && selectedIdx !== undefined) {
+        opts[selectedIdx].classList.add('wrong');
+      }
+      opts[qData.correct].classList.add('correct');
+    }
+    
+    fbBox.className = "q-feedback visible " + (isCorrect ? "correct-fb" : "wrong-fb");
+    fbBox.innerText = qData.feedback;
+    
+    if(isCorrect) correctCount++;
+  });
+  
+  const scorePct = Math.round((correctCount / targetData.questions.length) * 100);
+  document.getElementById('resultsScore').innerText = scorePct + "%";
+  document.getElementById('resultsBox').style.display = 'block';
+  document.getElementById('submitBtn').style.display = 'none';
+  
+  document.getElementById('resultsBox').scrollIntoView({ behavior: 'smooth' });
+}
+
+const revealElements = document.querySelectorAll('.reveal');
+const scrollObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      scrollObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.01 });
+revealElements.forEach(el => scrollObserver.observe(el));
+</script>
+
+</body>
+</html>
